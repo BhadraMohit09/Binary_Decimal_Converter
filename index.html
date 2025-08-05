@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Binary ⇄ Decimal Converter</title>
   <link rel="icon" type="image/png" href="http://d1ujqdpfgkvqfi.cloudfront.net/favicon-generator/htdocs/favicons/2014-12-04/e02b39f6aba9cf60b4ad3d03c525c7f6.ico">
   <style>
@@ -102,6 +103,28 @@
     .footer span {
       color: #ffffff;
       font-weight: bold;
+    }
+
+    /* ✅ Responsive layout for small devices */
+    @media (max-width: 480px) {
+      .container {
+        padding: 25px;
+        width: 95%;
+      }
+
+      input[type="text"],
+      button {
+        padding: 12px;
+        font-size: 0.95em;
+      }
+
+      h3 {
+        font-size: 1.2em;
+      }
+
+      p {
+        font-size: 1em;
+      }
     }
   </style>
 </head>
