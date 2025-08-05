@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Binary ⇄ Decimal Converter</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #ffffff;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 40px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2, h3 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #90caf9;
+      text-shadow: 0 0 5px #2196f3;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 1em;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      outline: none;
+      transition: background-color 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 10px;
+      background-color: #64b5f6;
+      color: #121212;
+      border: none;
+      border-radius: 10px;
+      font-size: 1em;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(100, 181, 246, 0.4);
+    }
+
+    button:hover {
+      background-color: #42a5f5;
+      transform: translateY(-2px);
+    }
+
+    p {
+      margin-top: 8px;
+      font-size: 1.05em;
+      font-weight: bold;
+      min-height: 24px;
+    }
+
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 0.9em;
+      color: #90caf9;
+      opacity: 0.7;
+    }
+
+    .footer span {
+      color: #ffffff;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h3>Binary ⇄ Decimal Converter</h3>
+    <hr />
+    <h3>Binary to Decimal</h3>
+    <input type="text" id="binaryInput" placeholder="Enter binary number">
+    <button onclick="binaryToDecimal()">Convert to Decimal</button>
+    <p id="decimalResult"></p>
+
+    <h3>Decimal to Binary</h3>
+    <input type="text" id="decimalInput" placeholder="Enter decimal number">
+    <button onclick="decimalToBinary()">Convert to Binary</button>
+    <p id="binaryResult"></p>
+  </div>
+
+  <div class="footer">
+    Developed with 🫱🏻‍🫲🏻 <span>MBTech</span>
+  </div>
+
+  <script>
+    function binaryToDecimal() {
+      const binary = document.getElementById('binaryInput').value.trim();
+      const resultElement = document.getElementById('decimalResult');
+      if (!/^[01]+$/.test(binary)) {
+        resultElement.innerText = "❌ Invalid binary number!";
+        resultElement.style.color = "#ef5350";
+        return;
+      }
+      const decimal = parseInt(binary, 2);
+      resultElement.innerText = "✅ Decimal: " + decimal;
+      resultElement.style.color = "#81c784";
+    }
+
+    function decimalToBinary() {
+      const decimal = document.getElementById('decimalInput').value.trim();
+      const resultElement = document.getElementById('binaryResult');
+      if (!/^\d+$/.test(decimal)) {
+        resultElement.innerText = "❌ Invalid decimal number!";
+        resultElement.style.color = "#ef5350";
+        return;
+      }
+      const binary = (parseInt(decimal, 10)).toString(2);
+      resultElement.innerText = "✅ Binary: " + binary;
+      resultElement.style.color = "#81c784";
+    }
+  </script>
+
+</body>
+</html>
